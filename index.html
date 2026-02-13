@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        background: radial-gradient(circle at center, #1a0000, #000000 70%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: white;
+        transition: 1s ease;
+      }
+
+      .container {
+        text-align: center;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 60px;
+        border-radius: 20px;
+        box-shadow: 0 0 40px rgba(255, 0, 0, 0.5);
+        position: relative;
+        z-index: 2;
+      }
+
+      h1 {
+        font-family: "Cinzel", serif;
+        font-size: 42px;
+        margin-bottom: 40px;
+        color: #ff1a1a;
+        text-shadow: 0 0 15px red;
+      }
+
+      .buttons {
+        position: relative;
+        height: 120px;
+      }
+
+      button {
+        padding: 15px 35px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        position: absolute;
+      }
+
+      #yesBtn {
+        background: #990000;
+        color: white;
+        left: 40%;
+        box-shadow: 0 0 20px red;
+      }
+
+      #yesBtn:hover {
+        background: #cc0000;
+        transform: scale(1.1);
+      }
+
+      #noBtn {
+        background: black;
+        color: red;
+        border: 2px solid red;
+        left: 60%;
+      }
+
+      .dark-text {
+        margin-top: 30px;
+        font-size: 18px;
+        color: #ff4d4d;
+        min-height: 30px;
+        transition: 0.3s;
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1;
+      }
+
+      .final-message {
+        font-size: 28px; /* chota aur elegant */
+        font-family: "Cinzel", serif; /* dark romantic serif font */
+        color: crimson;
+        text-shadow: 0 0 20px red;
+        animation: fadeIn 1.5s ease forwards;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .signature {
+        font-size: 20px; /* thoda bada aur alag */
+        font-style: italic;
+        color: #ffb3b3;
+        letter-spacing: 1px;
+        opacity: 0.9;
+        display: block;
+        text-align: center;
+        margin-top: 30px; /* space from main text */
+      }
+
+      .rain-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1; /* background layer */
+      }
+
+      .rain-item {
+        position: absolute;
+        top: -50px;
+        color: rgba(255, 0, 0, 0.7);
+        font-size: 20px;
+        animation: fall linear forwards;
+        white-space: nowrap;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh);
+          opacity: 0;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rain-container"></div>
+    <div class="container">
+      <h1 id="mainText">Will you be my Valentine?</h1>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+
+      <div class="dark-text" id="darkLine"></div>
+    </div>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const darkLine = document.getElementById("darkLine");
+      const mainText = document.getElementById("mainText");
+
+      const darkMessages = [
+        "Running away won’t save you...",
+        "Try all you want baby...",
+        "Why even trying to deny it baby?",
+        "You can’t escape destiny.",
+        "Waiting for you, baby girl 🖤",
+        "The answer was always Yes.",
+        "Stop pretending… you’re already mine.",
+        "Every path leads back to me.",
+      ];
+      noBtn.addEventListener("mouseover", () => {
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        const maxX = window.innerWidth - btnWidth;
+        const maxY = window.innerHeight - btnHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+
+        const randomText =
+          darkMessages[Math.floor(Math.random() * darkMessages.length)];
+        darkLine.textContent = randomText;
+      });
+
+      yesBtn.addEventListener("click", () => {
+        // Change background image
+        document.body.style.background =
+          "url('img2.jpeg') center/cover no-repeat fixed";
+
+        // Add dark overlay
+        const overlay = document.createElement("div");
+        overlay.classList.add("overlay");
+        document.body.appendChild(overlay);
+
+        document.querySelector(".buttons").style.display = "none";
+        darkLine.style.display = "none";
+
+        mainText.innerHTML = `
+      Now you are my Valentine… <br>
+      Indeed, we both knew that. 🖤<br><br>
+      You chose me. <br>
+      There is no escape now, My kitten. <br>
+      And I’ll never let you go. 
+        <span class="signature">
+    — 피자 러브 타이바 🖤
+  </span>
+    `;
+
+        mainText.classList.add("final-message");
+      });
+
+      const rainContainer = document.querySelector(".rain-container");
+      // Dusre page ke liye alag falling text
+      const rainElementsPage2 = ["🖤", "💋", "LOVE YOU"];
+
+      const rainElements = [
+        "🖤",
+        "Love me forever",
+        "💋",
+        "You belong to me",
+        "💐",
+        "Sinfully Yours",
+        "🥀",
+        "My eternal love",
+        "🌙",
+        "Stay with me",
+        "🦋",
+        "Forever mine",
+        "🎇",
+        "My Obsession",
+        "✨",
+        "Yours Always",
+        "My Forever",
+        "Unholy Love",
+        "You Are Mine",
+        "I don't share",
+      ];
+
+      function createRain() {
+        const item = document.createElement("div");
+        item.classList.add("rain-item");
+
+        const isPage2 = window.location.pathname.includes("page2"); // agar page2.html
+        const rainArray = isPage2 ? rainElementsPage2 : rainElements;
+
+        const randomElement =
+          rainArray[Math.floor(Math.random() * rainArray.length)];
+        item.innerText = randomElement;
+
+        // ✅ Text color logic
+        if (randomElement === "LOVE YOU") {
+          item.style.color = "white"; // only for LOVE YOU
+          item.style.textShadow = "0 0 8px white"; // optional glowing effect
+        } else {
+          item.style.color = "rgba(255,0,0,0.7)"; // emojis color
+          item.style.textShadow = "0 0 8px red";
+        }
+
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.animationDuration = Math.random() * 3 + 3 + "s";
+        item.style.fontSize = Math.random() * 10 + 16 + "px";
+
+        rainContainer.appendChild(item);
+
+        setTimeout(() => {
+          item.remove();
+        }, 6000);
+      }
+
+      setInterval(createRain, 400);
+    </script>
+  </body>
+</html>
